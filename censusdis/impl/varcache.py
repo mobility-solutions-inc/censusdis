@@ -222,7 +222,7 @@ class VariableCache:
             """Determine if a component is in the node."""
             return component in self._children
 
-        def __getitem__(self, component: str) -> VariableCache.GroupTreeNode:
+        def __getitem__(self, component: str) -> "VariableCache.GroupTreeNode":
             """Get a child of a node."""
             return self._children[component]
 
@@ -268,7 +268,7 @@ class VariableCache:
             self,
             component: str,
             default: Optional["VariableCache.GroupTreeNode"] = None,
-        ) -> VariableCache.GroupTreeNode | None:
+        ) -> "VariableCache.GroupTreeNode | None":
             """
             Get the child at the given path component below us.
 
