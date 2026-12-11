@@ -162,7 +162,7 @@ class PathSpec:
     @classmethod
     def full_match(
         cls, dataset: str, year: VintageType, **kwargs: InSpecType
-    ) -> tuple[str, PathSpec] | tuple[None, None]:
+    ) -> "tuple[str, PathSpec] | tuple[None, None]":
         """Find a full match."""
         full_matches = [
             (num, path_spec)
@@ -178,7 +178,7 @@ class PathSpec:
         return full_matches[0]
 
     @classmethod
-    def by_number(cls, dataset: str, year: VintageType, num: str) -> PathSpec | None:
+    def by_number(cls, dataset: str, year: VintageType, num: str) -> "PathSpec | None":
         """
         Get the path spec for a given U.S. Census numerical geography code.
 
