@@ -11,27 +11,7 @@
 import os
 import sys
 import tomllib
-import unittest.mock as mock
 from typing import MutableMapping
-
-# We have to mock out certain modules that are not pure
-# python because RTD will not import them.
-MOCK_MODULES = [
-    "geopandas",
-    "matplotlib",
-    "matplotlib.patheffects",
-    "matplotlib.pyplot",
-    "matplotlib.ticker",
-    "pandas",
-    "scipy",
-    "shapely",
-    "shapely.affinity",
-    "shapely.geometry",
-    "shapely.geometry.base",
-]
-
-for mod_name in MOCK_MODULES:
-    sys.modules[mod_name] = mock.Mock()
 
 # This is where the source we want to document lives.
 SRC_ROOT = os.path.join(os.path.dirname(__file__), os.pardir)
