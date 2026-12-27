@@ -14,7 +14,7 @@ from censusdis.datasets import (
     LODES_RAC_SI03_JT03,
     LODES_WAC_S000_JT05,
 )
-from censusdis.states import NJ, NY
+from censusdis.states import CA, NJ, NY
 
 
 class LodesUnitTestCase(unittest.TestCase):
@@ -24,8 +24,8 @@ class LodesUnitTestCase(unittest.TestCase):
         """Select only numeric measures when download variables are omitted."""
         csv_content = (
             b"w_geocode,C000,createdate\n"
-            b"340130001001001,2,20200101\n"
-            b"340130001001002,3,20200101\n"
+            b"060130001001001,2,20200101\n"
+            b"060130001001002,3,20200101\n"
         )
         response = mock.Mock(
             status_code=200,
@@ -37,11 +37,13 @@ class LodesUnitTestCase(unittest.TestCase):
             df_lodes = ced.download_lodes(
                 LODES_WAC_S000_JT05,
                 2020,
-                state=NJ,
+                state=CA,
+                county="*",
             )
 
-        self.assertEqual(["STATE", "C000"], list(df_lodes.columns))
-        self.assertEqual(NJ, df_lodes.loc[0, "STATE"])
+        self.assertEqual(["STATE", "COUNTY", "C000"], list(df_lodes.columns))
+        self.assertEqual(CA, df_lodes.loc[0, "STATE"])
+        self.assertEqual("013", df_lodes.loc[0, "COUNTY"])
         self.assertEqual(5, df_lodes.loc[0, "C000"])
 
 
